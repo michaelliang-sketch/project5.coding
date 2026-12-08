@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Manifest.</title>
+
+    <!-- Google Fonts: Cormorant Garamond (headings), Jost + DM Sans (body), Italiana (accent) -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500&family=Italiana&family=Jost:wght@400;500&display=swap"
+    />
+
+    <!-- All the styling lives in styles.css -->
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Decorative blobs behind everything (the soft cream shapes on the background) -->
+    <div class="bgl">
+      <svg viewBox="0 0 1000 1400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <filter id="rf">
+            <feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" result="n" />
+            <feDisplacementMap in="SourceGraphic" in2="n" scale="12" />
+          </filter>
+        </defs>
+        <g style="fill: var(--cream); stroke: var(--cream)" filter="url(#rf)">
+          <path
+            d="M40 360c10-90 130-120 205-75 55 33 75 100 42 163-33 60-118 77-182 43-48-25-75-77-65-131z"
+          />
+          <path
+            d="M250 285c70-30 130 10 140 95 6 55-12 120-22 190"
+            fill="none"
+            stroke-width="14"
+            stroke-linecap="round"
+          />
+          <path d="M110 800c70-70 170-80 235-22-22 80-100 135-190 123-45-7-55-68-45-101z" />
+          <path d="M330 1100c-60-90-40-190 40-240 70 50 95 150 45 235-30 50-70 40-85 5z" />
+          <path d="M820 520c-10-80 40-150 120-170 30 80 0 160-70 200-30 15-48-5-50-30z" />
+          <path d="M780 1000c60-60 150-60 200 0-30 70-110 100-180 70-25-12-30-45-20-70z" />
+          <path
+            d="M640 1400c-20-140 10-260 90-380"
+            fill="none"
+            stroke-width="16"
+            stroke-linecap="round"
+          />
+          <path d="M60 1300c80-60 160-40 200 30-40 60-130 80-190 40-20-15-20-50-10-70z" />
+        </g>
+      </svg>
+    </div>
+
+    <!-- Hidden SVG filters that make the buttons look hand-drawn (wobbly edges) -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <filter id="wob" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3" />
+        <feDisplacementMap in="SourceGraphic" scale="3.5" />
+      </filter>
+      <filter id="wob2" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="5" />
+        <feDisplacementMap in="SourceGraphic" scale="2.2" />
+      </filter>
+    </svg>
+
+    <!-- The whole app is drawn into this element by script.js -->
+    <main id="app"></main>
+
+    <!-- All the behaviour lives in script.js -->
+    <script src="script.js"></script>
+  </body>
+</html>
